@@ -17,6 +17,15 @@ A small **Unix shell** inspired by bash. Input is tokenized, checked for syntax 
 - Signal handling (`Ctrl-C`, `Ctrl-D`, `Ctrl-\`)
 - Garbage-collected allocations
 
+## How it works
+
+1. **Prompt** (`prompt.c`, `input.c`): read a line with `readline` and add it to history.
+2. **Tokenizer** (`parcing/tokenazation.c`): split into words, pipes and redirections, respecting quotes.
+3. **Syntax check** (`syntax_error.c`): reject things like `| |` or a missing file after `>`.
+4. **Expansion** (`expanding.c`, `var_expand.c`): replace `$VAR` and `$?`, then remove quotes.
+5. **AST** (`build_ast.c`, `build_ast_redirect.c`): build a tree of commands, pipes and redirections.
+6. **Execution** (`execution/`): walk the tree, `fork` + `execve` external commands, connect pipes, apply redirections and heredocs, and run builtins in the shell process when needed.
+
 ## Build & run
 
 ```bash
